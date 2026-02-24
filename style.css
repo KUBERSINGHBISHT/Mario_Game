@@ -1,0 +1,328 @@
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to bottom, #5c94fc, #87ceeb);
+    font-family: 'Courier New', Courier, monospace;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100vh;
+    /* justify-content: center; */
+}
+
+.game-container {
+    background: #fff;
+    border: 3px solid #000;
+    border-radius: 10px;
+    padding: 10px;
+    box-shadow: 0 4px 8px #000;
+}
+
+h1{
+    margin: 5px;
+}
+
+.ui {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+    font-size: 18px;
+    font-weight: bold;
+    min-width: 800px;
+}
+
+
+#game-area {
+    position: relative;
+    width: 800px;
+    height: 400px;
+    background: linear-gradient(to bottom, #5c94fc 80%, #228b22 80%, #228b22 100% );
+    border: 2px solid #333;
+    overflow: hidden;
+}
+
+#game-area.area {
+    position: relative;
+    width: 800px;
+    height: 400px;
+    background: linear-gradient(to bottom, black);
+    border: 2px solid #333;
+    overflow: hidden;
+}
+
+#world{
+  width:2000px;
+  height:100%;
+  position:absolute;
+  left:0;
+}
+
+#mario {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-image: url('./marioRight.png');
+    /* background-color: red; */
+    z-index: 100;
+    background-size: cover;
+    background-repeat: no-repeat;
+    top: 340px;
+    left: 40px;
+}
+
+#mario.right {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-image: url('./marioRight.png');
+    /* background-color: red; */
+    z-index: 100;
+    background-size: cover;
+    background-repeat: no-repeat;
+    top: 340px;
+    left: 40px;
+}
+
+#mario.left {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-image: url('./marioLeft.png');
+    /* background-color: blue; */
+    z-index: 100;
+    background-size: cover;
+    background-repeat: no-repeat;
+    top: 340px;
+    left: 40px;
+}
+
+#mario.right.big {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background-image: url('./marioRight.png');
+    /* background-color: blue; */
+    z-index: 100;
+    background-size: cover;
+    background-repeat: no-repeat;
+    top: 340px;
+    left: 40px;
+}
+
+#mario.left.big {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background-image: url('./marioLeft.png');
+    /* background-color: blue; */
+    z-index: 100;
+    background-size: cover;
+    background-repeat: no-repeat;
+    top: 340px;
+    left: 40px;
+}
+
+#start {
+    position: absolute;
+}
+
+#mid1 {
+    position: absolute;
+    left: 400px;
+}
+
+#mid {
+    position: absolute;
+    left: 1000px;
+}
+
+#mid2 {
+    position: absolute;
+    left: 1600px;
+}
+
+#end {
+    position: absolute;
+    right: 0px;
+}
+
+.platform {
+    position: absolute;
+    background-size: 20px 20px; 
+    background-color: red;
+}
+
+.platform.floating {
+    position: absolute;
+    background-size: 20px 20px;
+    background-image: url('./brick-1.png');
+    /* background-size: cover;
+    background-repeat: no-repeat; */
+    /* background-color: red; */
+}
+
+.platform.ground {
+    position: absolute;
+    left: 400px;
+    top: 250px;
+    width: 100px;
+    height: 30px;
+    /* background-color: brown; */
+    background-image: url('./brick-1.png');
+    /* background-size: cover;
+    background-repeat: no-repeat; */
+}
+
+.platform.blue {
+    position: absolute;
+    /* width: 20px;
+    height: 20px; */
+    background-size: 20px 20px;
+    background-image: url('./brick-2_0.png');
+    /* background-size: cover; */
+    /* background-color: grey; */
+}
+
+.enemy {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-image: url('./enemy.png');
+    background-size: cover;
+    /* background-color: black; */
+    background-repeat: no-repeat;
+    z-index: 200;
+}
+
+.enemy.purple {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-image: url('./ghost.png');
+    background-size: cover;
+    /* background-color: black; */
+    background-repeat: no-repeat;
+}
+
+.mushroom {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-image: url('./mashroom.png');
+    /* background-color: pink; */
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.coin {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-image: url('./dollar.png');
+    animation: coinSpin 1s linear infinite;
+    /* background-color: gold; */
+    background-size: cover;
+    background-repeat: no-repeat;
+    /* border-radius: 50%; */
+}
+
+@keyframes coinSpin {
+    0% {
+        transform: rotateY(0deg);
+    } 100% {
+        transform: rotateY(360deg);
+    }
+}
+
+.surprise-block {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-image: url('./box.png');
+    /* background-color: green; */
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.surprise-block.hit {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-image: url('./Open_Gift.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.pipe.wall1 {
+    position: absolute;
+    background-size: 20px 20px;
+    background-image: url('./brick-1.png');
+    /* background-color: grey; */
+}
+
+.pipe.wall {
+    position: absolute;
+    background-size: 20px 20px;
+    background-image: url('./brick-2_0.png');
+    /* background-color: grey; */
+}
+
+.pipe.level {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background-image: url('./pipes.png');
+    /* background-color: green; */
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.pipe.level1 {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background-image: url('./pipes.png');
+    /* background-color: green; */
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.floatingFloor {
+    position: absolute;
+    background-size: 20px 20px;
+    background-image: url('./stone-1_0.png');
+    /* background-color: white; */
+    z-index: 5000;
+}
+
+.controls {
+    margin-top: 5px;
+    text-align: center;
+    font-size: 14px;
+}
+
+#game-over {
+    position: absolute;
+    top: 50%;
+    border: 3px solid #fff;
+    background: rgb(0,0,0,0.8);
+    color: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    z-index: 1000;
+    display: none;
+}
+
+#restart-button {
+    background-color: #ff6b6b;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    margin: 10px;
+}
+
+#restart-button:hover {
+    background-color: #ff5252;
+}
